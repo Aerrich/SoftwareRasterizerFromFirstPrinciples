@@ -5,31 +5,32 @@
 #pragma once
 
 #include "Math.hh"
-
-class Camera {
+namespace SR
+{
+    class Camera {
 
     public:
 
-    Camera(Vec3<float> position, Vec3<float> lookAt, Vec3<float> up);
-    Camera(Vec3<float> position, Vec3<float> lookAt, Vec3<float> up, float fov, float nearPlane, float farPlane);
+        Camera(Vec3<float> position, Vec3<float> lookAt, Vec3<float> up);
+        Camera(Vec3<float> position, Vec3<float> lookAt, Vec3<float> up, float fov, float nearPlane, float farPlane);
 
-    Mat4<float> getViewMatrix();
-    Mat4<float> getProjectionMatrix();
+        Mat4<float> getViewMatrix();
+        Mat4<float> getProjectionMatrix(float aspect);
 
-    float getNearPlane();
-    float getFarPlane();
+        float getNearPlane();
+        float getFarPlane();
 
     private:
 
-    Vec3<float> position;
-    Vec3<float> lookAt;
-    Vec3<float> up;
+        Vec3<float> position;
+        Vec3<float> lookAt;
+        Vec3<float> up;
 
-    float fov;
-    float nearPlane;
-    float farPlane;
-    float aspect;
-
+        float fov;
+        float nearPlane;
+        float farPlane;
 
 
-};
+
+    };
+}

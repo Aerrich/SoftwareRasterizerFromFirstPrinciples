@@ -34,4 +34,10 @@ namespace SR {
         return buffer.height;
     }
 
+    float Window::getAspectRatio()
+    {
+
+        return static_cast<float>(buffer.width) / static_cast<float>(buffer.height);
+
+    }
 }

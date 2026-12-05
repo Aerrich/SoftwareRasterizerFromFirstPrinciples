@@ -4,24 +4,27 @@
 
 #pragma once
 #include "Mesh.hh"
+namespace SR
+{
+    class Object {
 
-class Object {
+    public:
 
-public:
+        Object(Mesh mesh);
+        Object(Mesh mesh, Vec3<float> position);
+        Object(Mesh mesh, Mat4<float> transform);
 
-    Object(Mesh mesh);
-    Object(Mesh mesh, Vec3<float> position);
-    Object(Mesh mesh, Mat4<float> transform);
+        void transform(Mat4<float> transform);
+        void moveTo(Vec3<float> position);
+        void scale(Vec3<float> scale);
+        Mesh& getMesh();
+        Mat4<float> getTransform();
 
-    void transform(Mat4<float> transform);
-    void moveTo(Vec3<float> position);
-    Mesh& getMesh();
-    Mat4<float> getTransform();
+    private:
 
-private:
-
-    Mesh mesh;
-    Mat4<float> objectTransform;
+        Mesh mesh;
+        Mat4<float> objectTransform;
 
 
-};
+    };
+}

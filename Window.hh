@@ -50,6 +50,8 @@ namespace SR {
             buffer.depth[y * buffer.width + x] = depth;
         }
 
+        float getAspectRatio();
+
         void close();
 
         bool processEvents();

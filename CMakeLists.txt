@@ -15,7 +15,11 @@ add_executable(SoftwareRasterizerFromFirstPrinciple
         Object.cpp
         Object.hh
         Timer.cpp
-        Timer.hh)
+        Timer.hh
+        Renderer.cpp
+        Renderer.hh
+        Scene.cpp
+        Scene.hh)
 
 if(MINGW)
     target_link_options(SoftwareRasterizerFromFirstPrinciple PRIVATE

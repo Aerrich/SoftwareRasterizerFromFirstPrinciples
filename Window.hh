@@ -11,7 +11,7 @@
 #elif defined(__linux__)
     #include <X11/Xlib.h>
 #endif
-
+#include <string>
 
 struct frameBuffer
 {
@@ -21,6 +21,10 @@ struct frameBuffer
     std::vector<float> depth;
 };
 
+inline uint32_t getRGB(unsigned char r, unsigned char g, unsigned char b)
+{
+    return r << 16 | g << 8 | b;
+}
 
 namespace SR {
     class Window
@@ -31,11 +35,20 @@ namespace SR {
         int getWidth();
         int getHeight();
         void redraw();
-        void putPixel(int x, int y, unsigned char r, unsigned char g, unsigned char b);
 
-        float getDepth(int x, int y);
+        void setTitle(const std::string& title);
 
-        void setDepth(int x, int y, float depth);
+        inline void putPixel(int x, int y, unsigned char r, unsigned char g, unsigned char b) {
+            buffer.pixels[y * buffer.width + x] = getRGB(r, g, b);
+        }
+
+        inline float getDepth(int x, int y) {
+            return buffer.depth[y * buffer.width + x];
+        }
+
+        inline void setDepth(int x, int y, float depth) {
+            buffer.depth[y * buffer.width + x] = depth;
+        }
 
         void close();
 

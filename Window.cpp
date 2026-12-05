@@ -6,7 +6,7 @@
 
 
 namespace SR {
-    uint32_t getRGB(unsigned char r, unsigned char g, unsigned char b)
+    /*uint32_t getRGB(unsigned char r, unsigned char g, unsigned char b)
     {
         return r << 16 | g << 8 | b;
     }
@@ -22,7 +22,7 @@ namespace SR {
 
     void Window::setDepth(int x, int y, float depth) {
         buffer.depth[y * buffer.width + x] = depth;
-    }
+    }*/
 
     int Window::getWidth()
     {

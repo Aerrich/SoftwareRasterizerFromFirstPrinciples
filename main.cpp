@@ -7,6 +7,8 @@
 #include "Camera.hh"
 #include <vector>
 #include "Object.hh"
+#include "Timer.hh"
+
 
 int main() {
     SR::Window window{1080, 720};
@@ -25,20 +27,26 @@ int main() {
 
     Object cube1(cube);
 
-
+    Timer frameTimer;
+    unsigned int frameCount = 0;
+    float elapsedTime = 0.0;
+    float fps = 0.0;
 
     while (window.processEvents())
     {
 
+        frameTimer.start();
 
-        for (int i = 0; i < window.getWidth(); i++) {
-            for (int j = 0; j < window.getHeight(); j++) {
+        int WIDTH = window.getWidth();
+        int HEIGHT = window.getHeight();
+        for (int i = 0; i < WIDTH; i++) {
+            for (int j = 0; j < HEIGHT; j++) {
                 window.putPixel(i,j,0,0,0);
             }
         }
 
-        for (int i = 0; i < window.getWidth(); i++) {
-            for (int j = 0; j < window.getHeight(); j++) {
+        for (int i = 0; i < WIDTH; i++) {
+            for (int j = 0; j < HEIGHT; j++) {
                 window.setDepth(i, j, std::numeric_limits<float>::max());
             }
         }
@@ -66,17 +74,20 @@ int main() {
         Mat4<float> viewMatrix = camera.getViewMatrix();
         Mat4<float> projectionMatrix = camera.getProjectionMatrix();
 
+
+        //Render Objects
         for (Object& obj : objects) {
+
             std::vector<Vec4<float>> transformedVertices;
-            std::vector<Vec3<int>> faces;
+            std::vector<Vec3<int>> clippedFaces;
             transformedVertices.reserve(obj.getMesh().getVertices().size());
 
             Mat4<float> mvp = projectionMatrix * viewMatrix * obj.getTransform();
 
+            // Transform vertices with Model, View und Projection Matrices
             for (const Vec3<float>& vertex : obj.getMesh().getVertices()) {
                 Vec4<float> tVertex = mvp * Vec4<float>(vertex, 1.0f);
                 transformedVertices.push_back(tVertex);
-                //std::cout << tVertex.x << " " << tVertex.y << " " << tVertex.z << " " << tVertex.w << std::endl;
             }
 
             // Clip triangles using transformedVertices
@@ -89,7 +100,7 @@ int main() {
                     || transformedVertices.at(face.z).z < 0))
                 {
 
-                    faces.push_back(face);
+                    clippedFaces.push_back(face);
 
                 }
             }
@@ -102,9 +113,8 @@ int main() {
 
             //transform into screen coords
             for (Vec4<float>& vertex : transformedVertices) {
-                vertex.x = (vertex.x + 1.0f) / 2.0f * static_cast<float>(window.getWidth()) - 1.0f;
-                vertex.y = (vertex.y + 1.0f) / 2.0f * static_cast<float>(window.getHeight()) - 1.0f;
-                //std::cout << vertex.x << " " << vertex.y << " " << vertex.z << " " << vertex.w << std::endl;
+                vertex.x = (vertex.x + 1.0f) / 2.0f * static_cast<float>(WIDTH) - 1.0f;
+                vertex.y = (vertex.y + 1.0f) / 2.0f * static_cast<float>(HEIGHT) - 1.0f;
             }
 
             // Viewport transformation
@@ -112,7 +122,7 @@ int main() {
 
             unsigned char g = 0;
 
-            for (Vec3<int>& face : faces) {
+            for (Vec3<int>& face : clippedFaces) {
 
                 g = (g + 32) % 256;
 
@@ -126,8 +136,8 @@ int main() {
                 float maxY = std::max({v1.y, v2.y, v3.y});
                 //for every pixel in BB check if it is inside face
                 //if it is inside face check depth and update buffer if necessary
-                for (int x = std::max(static_cast<int>(minX),0); x < std::min(static_cast<int>(maxX), window.getWidth()); x++) {
-                    for (int y = std::max(static_cast<int>(minY),0); y < std::min(static_cast<int>(maxY), window.getWidth()); y++) {
+                for (int x = std::max(static_cast<int>(minX),0); x < std::min(static_cast<int>(maxX), WIDTH); x++) {
+                    for (int y = std::max(static_cast<int>(minY),0); y < std::min(static_cast<int>(maxY), HEIGHT); y++) {
                         //if inside triangle put pixel
                         Vec2<float> ab = {v2.x - v1.x, v2.y - v1.y};
                         Vec2<float> ac = {v3.x - v1.x, v3.y - v1.y};
@@ -180,6 +190,20 @@ int main() {
 
 
         window.redraw();
+
+        frameTimer.stop();
+
+        frameCount++;
+        elapsedTime += frameTimer.elapsedSeconds();
+
+        if (elapsedTime >= 1.0) {
+            fps = frameCount / elapsedTime;
+            window.setTitle(std::to_string(static_cast<int>(fps)));
+            frameCount = 0;
+            elapsedTime = 0.0;
+        }
+
+        frameTimer.reset();
 
     }
 

@@ -16,6 +16,10 @@ namespace SR {
         InvalidateRect(hwnd, nullptr, FALSE);
     }
 
+    void Window::setTitle(const std::string& title) {
+        SetWindowTextA(handle, title.c_str());
+    }
+
 
     LRESULT CALLBACK Window::WindowProc(HWND hwnd, const UINT uMsg, WPARAM wParam, LPARAM lParam)
     {

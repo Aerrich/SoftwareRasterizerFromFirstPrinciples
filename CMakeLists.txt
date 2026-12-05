@@ -13,7 +13,29 @@ add_executable(SoftwareRasterizerFromFirstPrinciple
         Camera.cpp
         Camera.hh
         Object.cpp
-        Object.hh)
+        Object.hh
+        Timer.cpp
+        Timer.hh)
+
+if(MINGW)
+    target_link_options(SoftwareRasterizerFromFirstPrinciple PRIVATE
+            -static-libgcc
+            -static-libstdc++
+    )
+endif()
+
+if(MINGW)
+    get_filename_component(MINGW_BIN
+            "${CMAKE_CXX_COMPILER}" DIRECTORY)
+
+    add_custom_command(
+            TARGET SoftwareRasterizerFromFirstPrinciple
+            POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${MINGW_BIN}/libwinpthread-1.dll"
+            "$<TARGET_FILE_DIR:SoftwareRasterizerFromFirstPrinciple>"
+    )
+endif()
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     find_package(X11 REQUIRED)

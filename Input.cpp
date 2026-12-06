@@ -29,4 +29,10 @@ namespace SR {
         return keys[static_cast<std::uint8_t>(key)];
 
     }
+
+    void Input::addMouseDelta(long x, long y)
+    {
+        mouseDelta.x += x;
+        mouseDelta.y += y;
+    }
 }

@@ -51,6 +51,10 @@ namespace SR {
             buffer.depth[y * buffer.width + x] = depth;
         }
 
+        void activateCapture();
+
+        void deactivateCapture();
+
         float getAspectRatio();
 
         void close();
@@ -58,6 +62,10 @@ namespace SR {
         bool processEvents();
 
     private:
+
+
+        bool registerRawInput();
+
 
         int width;
         int height;

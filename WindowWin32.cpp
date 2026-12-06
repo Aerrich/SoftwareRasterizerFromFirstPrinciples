@@ -102,13 +102,38 @@ namespace SR {
 
     }
 
+
+
+
     LRESULT Window::HandleMessage(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     {
         switch (uMsg)
         {
-            case WM_SIZE:
+        case WM_CREATE:
             {
-                int newWidth = LOWORD(lParam);  // Macro to get the low-order word.
+                registerRawInput();
+            }
+
+        case WM_INPUT:
+            {
+                UINT  bufferSize = sizeof(RAWINPUT);
+                RAWINPUT buffer;
+                if (GetRawInputData((HRAWINPUT)lParam, RID_INPUT, &buffer, &bufferSize, sizeof(RAWINPUTHEADER)) != (UINT)-1)
+                {
+                    if (buffer.header.dwType == RIM_TYPEMOUSE)
+                    {
+                        const RAWMOUSE mouse = buffer.data.mouse;
+                        long lastX = mouse.lLastX;
+                        long lastY = mouse.lLastY;
+                        input.addMouseDelta(lastX, lastY);
+                    }
+                }
+                return 0;
+            }
+
+        case WM_SIZE:
+            {
+                int newWidth = LOWORD(lParam); // Macro to get the low-order word.
                 int newHeight = HIWORD(lParam); // Macro to get the high-order word.
 
                 // Respond to the message:
@@ -117,13 +142,13 @@ namespace SR {
             }
             break;
 
-            case WM_DESTROY:
+        case WM_DESTROY:
             {
                 PostQuitMessage(0);
                 return 0;
             }
 
-            case WM_PAINT:
+        case WM_PAINT:
             {
                 PAINTSTRUCT ps;
 
@@ -162,16 +187,16 @@ namespace SR {
                 return 0;
             }
 
-            case WM_KEYDOWN:
-                input.keyDown(wParam);
-                return 0;
+        case WM_KEYDOWN:
+            input.keyDown(wParam);
+            return 0;
 
-            case WM_KEYUP:
-                input.keyUp(wParam);
-                return 0;
+        case WM_KEYUP:
+            input.keyUp(wParam);
+            return 0;
 
-            default:
-                break;
+        default:
+            break;
         }
 
         return DefWindowProc(hwnd, uMsg, wParam, lParam);
@@ -201,6 +226,43 @@ namespace SR {
     {
         if (handle != nullptr)
             DestroyWindow(handle);
+    }
+
+    bool Window::registerRawInput()
+    {
+        RAWINPUTDEVICE Rid[1];
+
+        Rid[0].usUsagePage = 0x01;
+        Rid[0].usUsage = 0x02;
+        Rid[0].dwFlags = 0;
+        Rid[0].hwndTarget = nullptr;
+
+        return RegisterRawInputDevices(Rid, 1, sizeof(Rid[0]));
+
+    }
+
+    void Window::activateCapture()
+    {
+
+        RECT rect{};
+
+        GetClientRect(handle, &rect);
+
+        POINT point{};
+
+        ClientToScreen(handle, &point);
+
+        OffsetRect(&rect, point.x, point.y);
+
+        ClipCursor(&rect);
+
+        ShowCursor(false);
+    }
+
+    void Window::deactivateCapture()
+    {
+        ClipCursor(nullptr);
+        ShowCursor(true);
     }
 
 }

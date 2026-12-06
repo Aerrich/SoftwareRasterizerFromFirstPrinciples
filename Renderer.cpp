@@ -81,7 +81,7 @@ namespace SR
             //transform into screen coords
             for (Vec4<float>& vertex : transformedVertices) {
                 vertex.x = (vertex.x + 1.0f) / 2.0f * static_cast<float>(WIDTH) - 1.0f;
-                vertex.y = (vertex.y + 1.0f) / 2.0f * static_cast<float>(HEIGHT) - 1.0f;
+                vertex.y = (1.0f - vertex.y) / 2.0f * static_cast<float>(HEIGHT) - 1.0f;
             }
 
             // Viewport transformation

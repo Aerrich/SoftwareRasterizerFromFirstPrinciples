@@ -65,9 +65,9 @@ namespace SR
         return farPlane;
     }
 
-    void Camera::move(Vec3<float> direction, float dT) {
+    void Camera::move(Vec3<float> direction, float dT,float speed) {
 
-        position = position + direction * dT;
+        position = position + direction * dT * speed;
 
     }
 

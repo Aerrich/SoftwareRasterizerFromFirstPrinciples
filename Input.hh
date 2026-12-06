@@ -6,6 +6,7 @@
 #include <array>
 #include <cstdint>
 #include "Keys.hh"
+#include "Math.hh"
 namespace SR {
     class Input {
 
@@ -18,9 +19,12 @@ namespace SR {
 
         unsigned char isKeyDown(Key key);
 
+        void addMouseDelta(long x, long y);
+
     private:
 
         std::array<bool, 256> keys;
+        Vec2<long> mouseDelta;
 
     };
 }

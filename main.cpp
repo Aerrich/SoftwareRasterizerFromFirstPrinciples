@@ -40,17 +40,22 @@ int main() {
     float elapsedTime = 0.0;
     float fps = 0.0;
 
+    float speed = 0.1;
+
     while (window.processEvents())
     {
 
         frameTimer.start();
 
 
-        if (input.isKeyDown(Key::W)) camera.move({0, 0, 1}, elapsedTime);
-        if (input.isKeyDown(Key::S)) camera.move({0, 0, -1}, elapsedTime);
-        if (input.isKeyDown(Key::A)) camera.move({-1, 0, 0}, elapsedTime);
-        if (input.isKeyDown(Key::D)) camera.move({1, 0, 0}, elapsedTime);
-
+        if (input.isKeyDown(Key::W)) camera.move({0, 0, 1}, elapsedTime, speed);
+        if (input.isKeyDown(Key::S)) camera.move({0, 0, -1}, elapsedTime, speed);
+        if (input.isKeyDown(Key::A)) camera.move({-1, 0, 0}, elapsedTime, speed);
+        if (input.isKeyDown(Key::D)) camera.move({1, 0, 0}, elapsedTime, speed);
+        if (input.isKeyDown(Key::Space)) camera.move({0, 1, 0}, elapsedTime, speed);
+        if (input.isKeyDown(Key::Shift)) camera.move({0, -1, 0}, elapsedTime, speed);
+        if (input.isKeyDown(Key::L)) window.activateCapture();
+        if (input.isKeyDown(Key::R)) window.deactivateCapture();
 
         float angle = 0.1f * 360.0f / 2.0f * 3.14f;
         cube1.transform(

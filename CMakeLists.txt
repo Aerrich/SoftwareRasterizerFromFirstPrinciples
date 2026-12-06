@@ -19,7 +19,10 @@ add_executable(SoftwareRasterizerFromFirstPrinciple
         Renderer.cpp
         Renderer.hh
         Scene.cpp
-        Scene.hh)
+        Scene.hh
+        Input.cpp
+        Input.hh
+        Keys.hh)
 
 if(MINGW)
     target_link_options(SoftwareRasterizerFromFirstPrinciple PRIVATE

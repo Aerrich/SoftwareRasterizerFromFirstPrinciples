@@ -10,9 +10,14 @@
 #include "Timer.hh"
 #include "Renderer.hh"
 #include "Scene.hh"
+#include "Input.hh"
+#include "Keys.hh"
 
 int main() {
-    SR::Window window{1080, 720};
+
+    SR::Input input{};
+
+    SR::Window window{1080, 720, input};
 
     SR::Camera camera{{0,0,-5}, {0,0,1}, {0,1,0}};
 
@@ -27,8 +32,8 @@ int main() {
     SR::Object cube2(cube);
     cube2.scale({0.3, 0.3, 0.3});
     cube2.moveTo({2, 0, 0});
-    scene.submit(cube1);
-    scene.submit(cube2);
+    scene.insert(cube1);
+    scene.insert(cube2);
 
     SR::Timer frameTimer;
     unsigned int frameCount = 0;
@@ -40,8 +45,14 @@ int main() {
 
         frameTimer.start();
 
-        float angle = 0.1f * 360.0f / 2.0f * 3.14f;
 
+        if (input.isKeyDown(Key::W)) camera.move({0, 0, 1}, elapsedTime);
+        if (input.isKeyDown(Key::S)) camera.move({0, 0, -1}, elapsedTime);
+        if (input.isKeyDown(Key::A)) camera.move({-1, 0, 0}, elapsedTime);
+        if (input.isKeyDown(Key::D)) camera.move({1, 0, 0}, elapsedTime);
+
+
+        float angle = 0.1f * 360.0f / 2.0f * 3.14f;
         cube1.transform(
             {
                 {

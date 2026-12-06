@@ -15,7 +15,7 @@ namespace SR
     public:
         Scene();
 
-        void submit(Object& object);
+        void insert(Object& object);
 
         std::vector<std::reference_wrapper<Object>>& getObjects();
 

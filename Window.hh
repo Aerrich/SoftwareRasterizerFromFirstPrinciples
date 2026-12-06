@@ -6,6 +6,7 @@
 
 #include <cstdint>
 #include <vector>
+#include "Input.hh"
 #if defined(_WIN32)
     #include <Windows.h>
 #elif defined(__linux__)
@@ -30,7 +31,7 @@ namespace SR {
     class Window
     {
     public:
-        Window(int width, int height);
+        Window(int width, int height, Input& input);
 
         int getWidth();
         int getHeight();
@@ -60,6 +61,8 @@ namespace SR {
 
         int width;
         int height;
+
+        Input& input;
 
         frameBuffer buffer;
 

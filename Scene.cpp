@@ -13,7 +13,7 @@ namespace SR
 
     }
 
-    void Scene::submit(Object& object)
+    void Scene::insert(Object& object)
     {
         objects.push_back(std::ref(object));
     }

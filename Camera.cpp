@@ -65,6 +65,12 @@ namespace SR
         return farPlane;
     }
 
+    void Camera::move(Vec3<float> direction, float dT) {
+
+        position = position + direction * dT;
+
+    }
+
     float Camera::getNearPlane() {
         return nearPlane;
     }

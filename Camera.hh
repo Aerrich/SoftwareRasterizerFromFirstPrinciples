@@ -20,6 +20,8 @@ namespace SR
         float getNearPlane();
         float getFarPlane();
 
+        void move(Vec3<float> direction, float dT);
+
     private:
 
         Vec3<float> position;

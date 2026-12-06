@@ -46,13 +46,11 @@ namespace SR {
 
     }
 
-    Window::Window(int width, int height)
+    Window::Window(int width, int height, Input& input)
+        :width(width), height(height), input(input)
     {
 
         HINSTANCE hInstance = GetModuleHandleW(nullptr);
-
-        this->width = width;
-        this->height = height;
 
         buffer.width = width;
         buffer.height = height;
@@ -163,6 +161,15 @@ namespace SR {
                 EndPaint(hwnd, &ps);
                 return 0;
             }
+
+            case WM_KEYDOWN:
+                input.keyDown(wParam);
+                return 0;
+
+            case WM_KEYUP:
+                input.keyUp(wParam);
+                return 0;
+
             default:
                 break;
         }

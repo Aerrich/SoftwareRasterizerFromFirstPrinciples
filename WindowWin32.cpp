@@ -116,16 +116,19 @@ namespace SR {
 
         case WM_INPUT:
             {
-                UINT  bufferSize = sizeof(RAWINPUT);
-                RAWINPUT buffer;
-                if (GetRawInputData((HRAWINPUT)lParam, RID_INPUT, &buffer, &bufferSize, sizeof(RAWINPUTHEADER)) != (UINT)-1)
+                if (input.isCaptureActive())
                 {
-                    if (buffer.header.dwType == RIM_TYPEMOUSE)
+                    UINT  bufferSize = sizeof(RAWINPUT);
+                    RAWINPUT buffer;
+                    if (GetRawInputData((HRAWINPUT)lParam, RID_INPUT, &buffer, &bufferSize, sizeof(RAWINPUTHEADER)) != (UINT)-1)
                     {
-                        const RAWMOUSE mouse = buffer.data.mouse;
-                        long lastX = mouse.lLastX;
-                        long lastY = mouse.lLastY;
-                        input.addMouseDelta(lastX, lastY);
+                        if (buffer.header.dwType == RIM_TYPEMOUSE)
+                        {
+                            const RAWMOUSE mouse = buffer.data.mouse;
+                            long lastX = mouse.lLastX;
+                            long lastY = mouse.lLastY;
+                            input.addMouseDelta(lastX, lastY);
+                        }
                     }
                 }
                 return 0;
@@ -256,13 +259,17 @@ namespace SR {
 
         ClipCursor(&rect);
 
-        ShowCursor(false);
+        while (ShowCursor(false) >= 0){};
+
+        input.setCaptureActive(true);
+
     }
 
     void Window::deactivateCapture()
     {
+        while (ShowCursor(true) < 0){};
         ClipCursor(nullptr);
-        ShowCursor(true);
+        input.setCaptureActive(false);
     }
 
 }

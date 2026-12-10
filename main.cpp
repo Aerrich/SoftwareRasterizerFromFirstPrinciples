@@ -19,7 +19,7 @@ int main() {
 
     SR::Window window{1080, 720, input};
 
-    SR::Camera camera{{0,0,-5}, {0,0,1}, {0,1,0}};
+    SR::Camera camera{{0,0,-5}, {0,0,1}, {0,1,0}, PI / 2, 1.0f, 10.0f};
 
     SR::Scene scene{};
 
@@ -40,22 +40,33 @@ int main() {
     float elapsedTime = 0.0;
     float fps = 0.0;
 
-    float speed = 0.1;
+    float dt = 0.0f;
+
+    float speed = 10.0f;
+    float mouseSpeed = 0.1f;
 
     while (window.processEvents())
     {
 
         frameTimer.start();
 
+        if (input.isCaptureActive())
+        {
+            if (input.isKeyDown(Key::W)) camera.move(camera.getLookAt(), dt, speed);
+            if (input.isKeyDown(Key::S)) camera.move(camera.getLookAt() * (-1.0f), dt, speed);
+            if (input.isKeyDown(Key::D)) camera.move(camera.getRight(), dt, speed);
+            if (input.isKeyDown(Key::A)) camera.move(camera.getRight() * (-1.0f), dt, speed);
+            if (input.isKeyDown(Key::Space)) camera.move(camera.getUp(), dt, speed);
+            if (input.isKeyDown(Key::Shift)) camera.move(camera.getUp() * (-1.0f), dt, speed);
+            if (input.isKeyDown(Key::Escape)) window.deactivateCapture();
+            camera.fpsUpdate(input.resetMouseDelta(), dt, mouseSpeed);
+        }
+        else
+        {
+            if (input.isKeyDown(Key::Space)) window.activateCapture();
+        }
 
-        if (input.isKeyDown(Key::W)) camera.move({0, 0, 1}, elapsedTime, speed);
-        if (input.isKeyDown(Key::S)) camera.move({0, 0, -1}, elapsedTime, speed);
-        if (input.isKeyDown(Key::A)) camera.move({-1, 0, 0}, elapsedTime, speed);
-        if (input.isKeyDown(Key::D)) camera.move({1, 0, 0}, elapsedTime, speed);
-        if (input.isKeyDown(Key::Space)) camera.move({0, 1, 0}, elapsedTime, speed);
-        if (input.isKeyDown(Key::Shift)) camera.move({0, -1, 0}, elapsedTime, speed);
-        if (input.isKeyDown(Key::L)) window.activateCapture();
-        if (input.isKeyDown(Key::R)) window.deactivateCapture();
+
 
         float angle = 0.1f * 360.0f / 2.0f * 3.14f;
         cube1.transform(
@@ -77,6 +88,8 @@ int main() {
 
         frameCount++;
         elapsedTime += frameTimer.elapsedSeconds();
+
+        dt = frameTimer.elapsedSeconds();
 
         if (elapsedTime >= 1.0) {
             fps = frameCount / elapsedTime;

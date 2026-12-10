@@ -35,4 +35,25 @@ namespace SR {
         mouseDelta.x += x;
         mouseDelta.y += y;
     }
+
+    Vec2<long> Input::resetMouseDelta()
+    {
+        Vec2<long> delta{mouseDelta.x, mouseDelta.y};
+
+        mouseDelta.x = 0;
+        mouseDelta.y = 0;
+
+        return delta;
+
+    }
+
+    bool Input::isCaptureActive()
+    {
+        return captureActive;
+    }
+
+    void Input::setCaptureActive(bool active)
+    {
+        captureActive = active;
+    }
 }

@@ -11,6 +11,7 @@
 
 //TODO SIMD optimization
 
+inline float PI = 3.14159265358979323846;
 
 template <typename T>
 struct Vec2
@@ -58,6 +59,19 @@ template <typename T>
 struct Vec3
 {
     T x, y, z;
+
+    T& operator[](std::size_t i) {
+        switch (i) {
+        case 0:
+            return x;
+        case 1:
+            return y;
+        case 2:
+            return z;
+        default:
+            throw std::out_of_range("Vec4 index must be between 0 and 3");
+        }
+    }
 
     Vec3 operator +(const Vec3& v)
     {
@@ -308,3 +322,61 @@ struct Mat2 {
     }
 
 };
+
+template <typename T>
+struct Mat3 {
+
+    T m[3][3];
+
+    static Mat3<T> identity() {
+        return Mat3<T>{
+                    {
+                        {1, 0},
+                        {0, 1}
+                    }};
+    }
+
+    T* operator[](std::size_t i) {
+        if (i >= 3)
+            throw std::out_of_range("Mat3 row index out of range");
+
+        return m[i];
+    }
+
+    Vec3<T> row(int i) const{
+        return Vec3<T>(m[i][0], m[i][1], m[i][2]);
+    }
+
+    Vec3<T> col(int i) const{
+        return Vec3<T>(m[0][i], m[1][i], m[2][i]);
+    }
+
+    Mat3<T> operator *(const Mat3& x) const
+    {
+
+        Mat3<T> result;
+
+        for (int i=0; i<3; i++) {
+            for (int j=0; j<3; j++) {
+                result.m[i][j] = row(i) * x.col(j);
+            }
+        }
+
+        return result;
+
+    }
+
+    Vec3<T> operator *(const Vec3<T>& x) {
+
+        Vec3<T> result;
+
+        for (int i=0; i<3; i++) {
+            result[i] = row(i) * x;
+        }
+
+        return result;
+
+    }
+
+};
+

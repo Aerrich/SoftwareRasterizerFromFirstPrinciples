@@ -22,12 +22,13 @@ namespace SR
 
         int WIDTH = window.getWidth();
         int HEIGHT = window.getHeight();
+
+        //reset pixel and depth buffer
         for (int i = 0; i < WIDTH; i++) {
             for (int j = 0; j < HEIGHT; j++) {
                 window.putPixel(i,j,0,0,255);
             }
         }
-
         for (int i = 0; i < WIDTH; i++) {
             for (int j = 0; j < HEIGHT; j++) {
                 window.setDepth(i, j, std::numeric_limits<float>::max());
@@ -103,8 +104,20 @@ namespace SR
                 float maxY = std::max({v1.y, v2.y, v3.y});
                 //for every pixel in BB check if it is inside face
                 //if it is inside face check depth and update buffer if necessary
+
+                constexpr std::array<Vec2<float>, 4> rooks = {
+                    {
+                        { -0.125f, -0.375f },
+                        {  0.375f, -0.125f },
+                        { -0.375f,  0.125f },
+                        {  0.125f,  0.375f }
+                    }
+                };
+
                 for (int x = std::max(static_cast<int>(minX),0); x < std::min(static_cast<int>(maxX), WIDTH); x++) {
                     for (int y = std::max(static_cast<int>(minY),0); y < std::min(static_cast<int>(maxY), HEIGHT); y++) {
+
+
                         //if inside triangle put pixel
                         Vec2<float> ab = {v2.x - v1.x, v2.y - v1.y};
                         Vec2<float> ac = {v3.x - v1.x, v3.y - v1.y};
@@ -117,6 +130,8 @@ namespace SR
                             }
                         };
                         float detA = A[0][0] * A[1][1] - A[0][1] * A[1][0];
+
+
 
                         Mat2<float> A1 = {
                             {

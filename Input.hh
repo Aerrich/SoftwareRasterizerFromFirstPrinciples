@@ -21,10 +21,16 @@ namespace SR {
 
         void addMouseDelta(long x, long y);
 
+        Vec2<long> resetMouseDelta();
+
+        bool isCaptureActive();
+        void setCaptureActive(bool active);
+
     private:
 
         std::array<bool, 256> keys;
-        Vec2<long> mouseDelta;
+        Vec2<long> mouseDelta = {0, 0};
+        bool captureActive = false;
 
     };
 }

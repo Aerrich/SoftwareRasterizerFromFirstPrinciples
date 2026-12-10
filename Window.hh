@@ -53,6 +53,8 @@ namespace SR {
 
         void activateCapture();
 
+
+
         void deactivateCapture();
 
         float getAspectRatio();
@@ -73,6 +75,9 @@ namespace SR {
         Input& input;
 
         frameBuffer buffer;
+
+
+
 
 #if defined(_WIN32)
         static LRESULT CALLBACK WindowProc(
